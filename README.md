@@ -17,6 +17,11 @@ to explore data flow across scripts.
 - **Static HTML export** using D3.js (no server needed)
 - **DuckDB storage** -- lightweight, single-file database, no external services
 
+## Demo
+
+https://github.com/user-attachments/assets/5f62c0bb-128e-40fe-b4d0-c6e97d54fefd
+
+
 ## Installation
 
 ```bash
