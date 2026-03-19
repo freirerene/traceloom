@@ -1,0 +1,79 @@
+.lineage-graph {
+  position: fixed;
+  top: 48px;
+  left: 260px;
+  right: 0;
+  bottom: 0;
+  background: var(--graph-bg);
+}
+
+.react-flow {
+  background: transparent;
+}
+
+.react-flow__node {
+  cursor: pointer;
+}
+
+.react-flow__edge-path {
+  stroke-width: 1.5px;
+  transition: stroke-width 0.15s;
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke-width: 2.5px;
+}
+
+.react-flow__edge-text {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+
+/* ── Minimap ───────────────────────── */
+.react-flow__minimap {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  border-radius: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Selection ─────────────────────── */
+.react-flow__node.selected {
+  box-shadow: 0 0 0 1.5px var(--accent-primary) !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--accent-primary) !important;
+  stroke-width: 2.5px !important;
+}
+
+/* ── Graph Toolbar ────────────────── */
+.graph-toolbar {
+  position: fixed;
+  bottom: 40px;
+  left: 272px;
+  z-index: 50;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.graph-toolbar button {
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-primary);
+  transition: color 0.12s, background 0.12s;
+}
+
+.graph-toolbar button:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.react-flow__background {
+  background-color: transparent;
+}

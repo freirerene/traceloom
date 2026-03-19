@@ -1,0 +1,74 @@
+[project]
+name = "traceloom"
+version = "0.1.0"
+description = "Data lineage tracking and visualization for pandas, Polars, and PySpark"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["data-lineage", "pandas", "polars", "pyspark", "visualization", "dataframe"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "duckdb>=0.9.0",
+    "fastapi>=0.100.0",
+    "pandas>=1.5.0",
+    "uvicorn[standard]>=0.20.0",
+]
+
+[project.optional-dependencies]
+polars = ["polars>=0.19.0"]
+pyspark = ["pyspark>=3.4.0", "pyarrow>=12.0.0"]
+all = ["polars>=0.19.0", "pyspark>=3.4.0", "pyarrow>=12.0.0"]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.8",
+    "ruff>=0.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/traceloom/traceloom"
+Repository = "https://github.com/traceloom/traceloom"
+Issues = "https://github.com/traceloom/traceloom/issues"
+
+[project.scripts]
+traceloom = "traceloom.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+traceloom = ["static/**/*"]
+
+[tool.uv]
+package = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["D100", "D104", "D203", "D213"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

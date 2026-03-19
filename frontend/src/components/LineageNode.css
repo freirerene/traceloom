@@ -1,0 +1,127 @@
+/* ── Base node ──────────────────────── */
+.ln-node {
+  min-width: 200px;
+  max-width: 260px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ln-node:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Tag bar (top) ─────────────────── */
+.ln-tag {
+  padding: 3px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  user-select: none;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ── Body ──────────────────────────── */
+.ln-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ln-label {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-primary);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.ln-shape {
+  font-size: 11px;
+  font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ln-file {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Type-specific colours ─────────── */
+.ln-source {
+  border-color: var(--source-border);
+}
+.ln-source .ln-tag {
+  background: var(--source-bg);
+  color: var(--source-fg);
+  border-bottom-color: var(--source-border);
+}
+.ln-source:hover {
+  border-color: var(--source-accent);
+}
+
+.ln-transform {
+  border-color: var(--transform-border);
+}
+.ln-transform .ln-tag {
+  background: var(--transform-bg);
+  color: var(--transform-fg);
+  border-bottom-color: var(--transform-border);
+}
+.ln-transform:hover {
+  border-color: var(--transform-accent);
+}
+
+.ln-intermediate {
+  border-color: var(--intermediate-border);
+}
+.ln-intermediate .ln-tag {
+  background: var(--intermediate-bg);
+  color: var(--intermediate-fg);
+  border-bottom-color: var(--intermediate-border);
+}
+.ln-intermediate:hover {
+  border-color: var(--intermediate-accent);
+}
+
+.ln-output {
+  border-color: var(--output-border);
+}
+.ln-output .ln-tag {
+  background: var(--output-bg);
+  color: var(--output-fg);
+  border-bottom-color: var(--output-border);
+}
+.ln-output:hover {
+  border-color: var(--output-accent);
+}
+
+/* ── Handles ───────────────────────── */
+.ln-handle {
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  background: var(--border-secondary);
+  border: 1.5px solid var(--bg-elevated);
+  transition: background 0.12s;
+}
+
+.ln-handle:hover {
+  background: var(--accent-primary);
+}
+
+.ln-source .ln-handle { background: var(--source-border); }
+.ln-transform .ln-handle { background: var(--transform-border); }
+.ln-intermediate .ln-handle { background: var(--intermediate-border); }
+.ln-output .ln-handle { background: var(--output-border); }
